@@ -1,0 +1,10 @@
+actions {a}.
+fluents {f, g}.
+
+executable(a, {}).
+
+causes(a, f, {g}).
+causes(a, f, {not g}).
+
+initially {}.
+goal {f}.

@@ -1,0 +1,16 @@
+actions {start, inspect, unglue}.
+fluents {glued, unglued, fallen}.
+
+executable(inspect, {}).
+executable(start, {}).
+executable(unglue, {glued}).
+
+causes(unglue, unglued, {}).
+
+causes(start, fallen, {unglued}).
+
+oneof({glued, unglued, fallen}).
+determines(inspect, {glued, unglued, fallen}).
+
+initially {not fallen}.
+goal {fallen}.

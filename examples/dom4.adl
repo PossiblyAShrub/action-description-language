@@ -1,0 +1,48 @@
+actions {
+  start,
+  inspect(1), unglue(1),
+  inspect(2), unglue(2),
+  inspect(3), unglue(3),
+  inspect(4), unglue(4)
+}.
+fluents {
+  glued(1), unglued(1), fallen(1),
+  glued(2), unglued(2), fallen(2),
+  glued(3), unglued(3), fallen(3),
+  glued(4), unglued(4), fallen(4)
+}.
+
+executable(start, {}).
+executable(inspect(1), {}).
+executable(inspect(2), {}).
+executable(inspect(3), {}).
+executable(inspect(4), {}).
+executable(unglue(1), {glued(1)}).
+executable(unglue(2), {glued(2)}).
+executable(unglue(3), {glued(3)}).
+executable(unglue(4), {glued(4)}).
+
+causes(unglue(1), unglued(1), {}).
+causes(unglue(2), unglued(2), {}).
+causes(unglue(3), unglued(3), {}).
+causes(unglue(4), unglued(4), {}).
+
+causes(start, fallen(1), {unglued(1)}).
+caused({fallen(1), unglued(2)}, fallen(2)).
+caused({fallen(2), unglued(3)}, fallen(3)).
+caused({fallen(3), unglued(4)}, fallen(4)).
+
+oneof({glued(1), unglued(1)}).
+determines(inspect(1), {glued(1), unglued(1)}).
+
+oneof({glued(2), unglued(2)}).
+determines(inspect(2), {glued(2), unglued(2)}).
+
+oneof({glued(3), unglued(3)}).
+determines(inspect(3), {glued(3), unglued(3)}).
+
+oneof({glued(4), unglued(4)}).
+determines(inspect(4), {glued(4), unglued(4)}).
+
+initially {not fallen(1), not fallen(2), not fallen(3), not fallen(4)}.
+goal {fallen(4)}.

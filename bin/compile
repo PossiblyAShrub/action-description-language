@@ -1,0 +1,4 @@
+#!/usr/bin/env osh
+
+. .venv/bin/activate
+PYTHONPATH=. python3 bin/compile.py "$@"

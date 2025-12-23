@@ -1,0 +1,31 @@
+actions {check, push_up, push_down, flip_lock}.
+fluents {open, closed, locked}.
+
+executable(check, {}).
+executable(push_up, {closed}).
+executable(push_down, {open}).
+executable(flip_lock, {not open}).
+
+causes(push_down, closed, {}).
+causes(push_up, open, {}).
+causes(flip_lock, locked, {closed}).
+causes(flip_lock, closed, {locked}).
+
+oneof({open, locked, closed}).
+% Sugar for:
+% caused({closed}, not open).
+% caused({locked}, not open).
+% caused({not closed, not locked}, open).
+%
+% caused({open}, not closed).
+% caused({locked}, not closed).
+% caused({not open, not locked}, closed).
+%
+% caused({open}, not locked).
+% caused({closed}, not locked).
+% caused({not open, not closed}, locked).
+
+determines(check, {open, closed, locked}).
+
+initially {not open}.
+goal {locked}.

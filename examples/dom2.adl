@@ -1,0 +1,30 @@
+actions {
+  start,
+  inspect(1), unglue(1),
+  inspect(2), unglue(2)
+}.
+fluents {
+  glued(1), unglued(1), fallen(1),
+  glued(2), unglued(2), fallen(2)
+}.
+
+executable(start, {}).
+executable(inspect(1), {}).
+executable(inspect(2), {}).
+executable(unglue(1), {glued(1)}).
+executable(unglue(2), {glued(2)}).
+
+causes(unglue(1), unglued(1), {}).
+causes(unglue(2), unglued(2), {}).
+
+causes(start, fallen(1), {unglued(1)}).
+caused({fallen(1), unglued(2)}, fallen(2)).
+
+oneof({glued(1), unglued(1)}).
+determines(inspect(1), {glued(1), unglued(1)}).
+
+oneof({glued(2), unglued(2)}).
+determines(inspect(2), {glued(2), unglued(2)}).
+
+initially {not fallen(1), not fallen(2)}.
+goal {fallen(2)}.
